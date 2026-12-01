@@ -1,4 +1,4 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Finance Tracker | Sahly Web</title><style>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>Finance Tracker | Sahly Web</title><style>
 :root{--bg:#f4f7fb;--card:#fff;--tx:#0f1b2d;--mut:#64748b;--pri:#0ea5e9;--pri2:#0369a1;--bd:#e2e8f0;--ok:#16a34a;--bad:#dc2626;--sh:0 4px 20px rgba(15,27,45,.08)}
 [data-theme=dark]{--bg:#050d1f;--card:#0d1a33;--tx:#e6f0ff;--mut:#8aa0c0;--bd:#1b2c4d;--sh:0 4px 20px rgba(0,0,0,.4)}
 *{box-sizing:border-box}body{margin:0;font-family:Inter,system-ui,Segoe UI,Arial,sans-serif;background:var(--bg);color:var(--tx);line-height:1.5}
@@ -18,12 +18,12 @@ table{width:100%;border-collapse:collapse}th,td{text-align:left;padding:10px 8px
 footer{text-align:center;color:var(--mut);padding:30px;font-size:13px}
 @media print{header,footer,.noprint{display:none!important}body{background:#fff;color:#000}}
 </style></head><body>
-<header><div class="brand"><i></i><span>Sahly Web</span></div><button id="tt" class="ghost sm" title="Day / night">Day / Night</button></header>
+<div dir="rtl" lang="ar" style="background:#0D3B66;color:#fff;text-align:center;font:600 13px/1.6 Tahoma,Arial,sans-serif;padding:6px 12px">نموذج تجريبي من سهلي ويب — المحتوى والبيانات للعرض فقط · <a href="https://sahly-web.github.io/sahlyweb/" style="color:#9fc6ff">الموقع الرئيسي</a></div><header><div class="brand"><i></i><span>Sahly Web</span></div><button id="tt" class="ghost sm" title="Day / night">Day / Night</button></header>
 <main><h1>Finance Tracker</h1><p class="sub">Record income and expenses, see your balance and spending by category.</p>
 <div class="grid g4"><div class="card"><div class=mut>Balance</div><div class=stat id="bal"></div></div><div class="card"><div class=mut>Income</div><div class="stat ok" id="inc"></div></div><div class="card"><div class=mut>Expenses</div><div class="stat neg" id="exp"></div></div></div><br>
 <div class="grid g2"><div class="card"><h3>Add transaction</h3><div class=row><select id="ty"><option value="-1">Expense</option><option value="1">Income</option></select><select id="ct"><option>Food</option><option>Transport</option><option>Bills</option><option>Shopping</option><option>Salary</option><option>Other</option></select></div>
 <label>Amount</label><input id="am" type="number" min="0" step="0.01"><label>Note</label><input id="nt"><p><button id="add">Add</button> <button class="ghost" id="ex">Export CSV</button></p></div>
-<div class="card"><h3>Spending by category</h3><canvas id="cv" width="420" height="220" style="width:100%"></canvas></div></div><br><div class="card"><table><thead><tr><th>Date</th><th>Category</th><th>Note</th><th>Amount</th><th></th></tr></thead><tbody id="ls"></tbody></table></div></main><footer>Built by Sahly Web. Fast, modern websites and web systems.</footer>
+<div class="card"><h3>Spending by category</h3><canvas id="cv" width="420" height="220" style="width:100%"></canvas></div></div><br><div class="card"><table><thead><tr><th>Date</th><th>Category</th><th>Note</th><th>Amount</th><th></th></tr></thead><tbody id="ls"></tbody></table></div></main><footer>Built by Sahly Web. Fast, modern websites and web systems. · <a href="https://sahly-web.github.io/sahlyweb/NOTICE" target="_blank" rel="noopener" style="color:inherit;text-decoration:underline">الرخص والاعتمادات</a></footer>
 <script>const K='fin_';
 const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
 const APP='finance-tracker',API='https://script.google.com/macros/s/AKfycbwpT0Amo_Xc-Fg2Ik3J-rYIIhc0HmmiUy5IYveNik9T4Whx3B68ebyV0zc1dE0thWKNbQ/exec',SHEET='https://docs.google.com/spreadsheets/d/1D8kbUb_1eIwSOJWLE1JptpnQ4OArI1F2WVLm3T6WFIw/edit';
