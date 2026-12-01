@@ -1,57 +1,73 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>Finance Tracker | Sahly Web</title><style>
-:root{--bg:#f4f7fb;--card:#fff;--tx:#0f1b2d;--mut:#64748b;--pri:#0ea5e9;--pri2:#0369a1;--bd:#e2e8f0;--ok:#16a34a;--bad:#dc2626;--sh:0 4px 20px rgba(15,27,45,.08)}
-[data-theme=dark]{--bg:#050d1f;--card:#0d1a33;--tx:#e6f0ff;--mut:#8aa0c0;--bd:#1b2c4d;--sh:0 4px 20px rgba(0,0,0,.4)}
-*{box-sizing:border-box}body{margin:0;font-family:Inter,system-ui,Segoe UI,Arial,sans-serif;background:var(--bg);color:var(--tx);line-height:1.5}
-header{display:flex;align-items:center;justify-content:space-between;padding:14px 24px;background:var(--card);border-bottom:1px solid var(--bd);position:sticky;top:0;z-index:5}
-.brand{display:flex;align-items:center;gap:10px;font-weight:700}.brand i{width:30px;height:30px;border-radius:8px;background:linear-gradient(135deg,#22d3ee,#0369a1);display:inline-block}
-main{max-width:1100px;margin:0 auto;padding:24px}h1{margin:0 0 4px;font-size:26px}p.sub{margin:0 0 20px;color:var(--mut)}
-.card{background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:18px;box-shadow:var(--sh)}
-.grid{display:grid;gap:16px}.g2{grid-template-columns:repeat(auto-fit,minmax(300px,1fr))}.g3{grid-template-columns:repeat(auto-fill,minmax(240px,1fr))}.g4{grid-template-columns:repeat(auto-fit,minmax(180px,1fr))}
-label{display:block;font-size:13px;color:var(--mut);margin:10px 0 4px}
-input,select,textarea{width:100%;padding:10px 12px;border:1px solid var(--bd);border-radius:10px;background:var(--bg);color:var(--tx);font:inherit}
-button{cursor:pointer;border:0;border-radius:10px;padding:10px 16px;font:inherit;font-weight:600;background:var(--pri);color:#fff}button:hover{background:var(--pri2)}
-button.ghost{background:transparent;color:var(--tx);border:1px solid var(--bd)}button.ghost:hover{background:var(--bg)}button.bad{background:var(--bad)}button.sm{padding:5px 10px;font-size:13px}
-table{width:100%;border-collapse:collapse}th,td{text-align:left;padding:10px 8px;border-bottom:1px solid var(--bd);font-size:14px}th{color:var(--mut);font-weight:600}
-.pill{display:inline-block;padding:2px 10px;border-radius:99px;font-size:12px;background:var(--bg);border:1px solid var(--bd)}
-.stat{font-size:26px;font-weight:700}.mut{color:var(--mut)}.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.sp{justify-content:space-between}
-.ok{color:var(--ok)}.neg{color:var(--bad)}.bar{height:8px;background:var(--bd);border-radius:9px;overflow:hidden}.bar>b{display:block;height:100%;background:var(--pri)}
-footer{text-align:center;color:var(--mut);padding:30px;font-size:13px}
-@media print{header,footer,.noprint{display:none!important}body{background:#fff;color:#000}}
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>متابعة الدخل والمصروفات — نموذج تجريبي | Sahly Web</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap">
+<style>
+:root{--navy:#0D3B66;--blue:#3A86FF;--ice:#F4F8FC;--ice2:#E0F0FF;--ink:#0f2745;--mut:#4a6684;--bd:#dce8f4;--bad:#c0392b;--sh:0 14px 34px -18px rgba(13,59,102,.25);--ease:cubic-bezier(.22,.61,.2,1)}
+*{box-sizing:border-box}body{margin:0;font-family:Cairo,"Segoe UI",Tahoma,sans-serif;background:var(--ice);color:var(--ink);line-height:1.7;overflow-x:hidden}
+button{font:inherit;cursor:pointer}bdi{unicode-bidi:isolate}.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+.demobar{background:var(--navy);color:#fff;text-align:center;font-size:13px;font-weight:600;padding:7px 14px}.demobar a{color:#bcd8ff;text-decoration:underline}
+header.top{background:#fff;border-bottom:1px solid var(--bd)}.topin{flex-wrap:wrap;display:flex;align-items:center;gap:12px;padding-block:12px}.brand{font-weight:900;font-size:20px;color:var(--navy);flex:1;white-space:nowrap}.brand span{color:var(--blue)}
+.btn{white-space:nowrap;display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 20px;border-radius:999px;border:1.5px solid transparent;font-weight:700;font-size:15px;transition:transform .25s var(--ease),background .25s}.btn:hover{transform:translateY(-2px)}.btn.pri{background:var(--blue);color:#fff}.btn.pri:hover{background:var(--navy)}.btn.ghost{background:#fff;color:var(--navy);border-color:var(--bd)}.btn.sm{min-height:36px;padding:0 14px;font-size:13.5px}
+.intro{padding:28px 0 8px;display:flex;justify-content:space-between;align-items:end;gap:12px;flex-wrap:wrap}.intro h1{margin:0;font-size:clamp(26px,4vw,36px);color:var(--navy);font-weight:900}.intro p{margin:2px 0 0;color:var(--mut)}
+select,input{font:inherit;padding:9px 12px;border:1.5px solid var(--bd);border-radius:12px;background:#fff;color:var(--ink);min-height:44px;width:100%}select:focus,input:focus{outline:none;border-color:var(--blue);box-shadow:0 0 0 3px rgba(58,134,255,.18)}input.bad,select.bad{border-color:var(--bad)}
+.kp{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:14px 0}.k{background:#fff;border:1px solid var(--bd);border-radius:16px;padding:16px 18px;box-shadow:var(--sh)}.k small{color:var(--mut);font-weight:600}.k b{display:block;font-size:24px;color:var(--navy);font-weight:900}.k.dark{background:var(--navy)}.k.dark small{color:#bcd8ff}.k.dark b{color:#fff}
+.layout{display:grid;grid-template-columns:340px 1fr;gap:18px;margin-bottom:60px;align-items:start}.layout>*{min-width:0}
+.card{background:#fff;border:1px solid var(--bd);border-radius:18px;padding:20px;box-shadow:var(--sh);margin-bottom:18px}.card h2{margin:0 0 12px;font-size:18px;color:var(--navy)}
+label{display:block;font-weight:700;font-size:13.5px;margin:8px 0 3px}.err{color:var(--bad);font-size:13px;min-height:18px}
+.seg{display:flex;gap:8px}.seg label{flex:1;margin:0;border:1.5px solid var(--bd);border-radius:12px;padding:9px;text-align:center;cursor:pointer;font-weight:700}.seg input{display:none}.seg label.on{border-color:var(--blue);background:var(--ice2);color:var(--navy)}
+.chart{display:flex;align-items:end;gap:10px;height:180px;padding-top:10px}.col{flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;height:100%;justify-content:end;min-width:0}.col i{display:block;width:100%;max-width:56px;border-radius:8px 8px 0 0;background:var(--blue);min-height:3px;transition:height .5s var(--ease)}.col span{font-size:12px;color:var(--mut);text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}.col em{font-style:normal;font-size:11.5px;font-weight:700;color:var(--navy)}
+.bg{height:10px;background:var(--ice2);border-radius:999px;overflow:hidden;margin:6px 0}.bg i{display:block;height:100%;background:var(--blue);border-radius:999px}.bg.over i{background:var(--bad)}
+.tx{display:flex;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid var(--bd)}.tx .ic{width:40px;height:40px;border-radius:12px;background:var(--ice2);color:var(--navy);display:flex;align-items:center;justify-content:center;font-weight:900}.tx.ex .ic{background:var(--navy);color:#fff}.tx div.m{flex:1;min-width:0}.tx b{display:block;color:var(--navy);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.tx small{color:var(--mut)}.tx .a{font-weight:800;color:var(--navy)}.tx button{border:0;background:var(--ice2);color:var(--navy);width:34px;height:34px;border-radius:50%}
+.empty{text-align:center;color:var(--mut);padding:28px 0}
+footer.pg{background:var(--navy);color:#bcd0e8;padding:24px 0;font-size:13.5px;text-align:center}footer.pg a{color:#fff}
+@media(max-width:900px){.brand{font-size:18px}.btn.sm{padding:0 10px;font-size:12.5px}.intro>div:last-child{width:100%!important}.layout{grid-template-columns:1fr}.kp{grid-template-columns:1fr 1fr}.k b{font-size:19px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style></head><body>
-<div dir="rtl" lang="ar" style="background:#0D3B66;color:#fff;text-align:center;font:600 13px/1.6 Tahoma,Arial,sans-serif;padding:6px 12px">نموذج تجريبي من سهلي ويب — المحتوى والبيانات للعرض فقط · <a href="https://sahly-web.github.io/sahlyweb/" style="color:#9fc6ff">الموقع الرئيسي</a></div><header><div class="brand"><i></i><span>Sahly Web</span></div><button id="tt" class="ghost sm" title="Day / night">Day / Night</button></header>
-<main><h1>Finance Tracker</h1><p class="sub">Record income and expenses, see your balance and spending by category.</p>
-<div class="grid g4"><div class="card"><div class=mut>Balance</div><div class=stat id="bal"></div></div><div class="card"><div class=mut>Income</div><div class="stat ok" id="inc"></div></div><div class="card"><div class=mut>Expenses</div><div class="stat neg" id="exp"></div></div></div><br>
-<div class="grid g2"><div class="card"><h3>Add transaction</h3><div class=row><select id="ty"><option value="-1">Expense</option><option value="1">Income</option></select><select id="ct"><option>Food</option><option>Transport</option><option>Bills</option><option>Shopping</option><option>Salary</option><option>Other</option></select></div>
-<label>Amount</label><input id="am" type="number" min="0" step="0.01"><label>Note</label><input id="nt"><p><button id="add">Add</button> <button class="ghost" id="ex">Export CSV</button></p></div>
-<div class="card"><h3>Spending by category</h3><canvas id="cv" width="420" height="220" style="width:100%"></canvas></div></div><br><div class="card"><table><thead><tr><th>Date</th><th>Category</th><th>Note</th><th>Amount</th><th></th></tr></thead><tbody id="ls"></tbody></table></div></main><footer>Built by Sahly Web. Fast, modern websites and web systems. · <a href="https://sahly-web.github.io/sahlyweb/NOTICE" target="_blank" rel="noopener" style="color:inherit;text-decoration:underline">الرخص والاعتمادات</a></footer>
-<script>const K='fin_';
-const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
-const APP='finance-tracker',API='https://script.google.com/macros/s/AKfycbwpT0Amo_Xc-Fg2Ik3J-rYIIhc0HmmiUy5IYveNik9T4Whx3B68ebyV0zc1dE0thWKNbQ/exec',SHEET='https://docs.google.com/spreadsheets/d/1D8kbUb_1eIwSOJWLE1JptpnQ4OArI1F2WVLm3T6WFIw/edit';
-const store=(()=>{
-const lk=k=>'sw_'+K+k,cache={},pushed={},dirty={},canon=v=>JSON.stringify(v,(a,x)=>x&&typeof x=='object'&&!Array.isArray(x)?Object.keys(x).sort().reduce((o,y)=>(o[y]=x[y],o),{}):x);
-let ready=false,timer=null,busy=false,state='load';
-const sx=document.createElement('a');sx.id='sx';sx.target='_blank';sx.rel='noopener';sx.href=SHEET;sx.style.cssText='font-size:12px;color:var(--mut);margin-right:12px;text-decoration:none;border:1px solid var(--bd);border-radius:99px;padding:3px 10px;white-space:nowrap';sx.title='Demo data is saved to a public Google Sheet. Please do not enter real personal data. Click to open the sheet.';
-const hd=document.querySelector('header');const tt=document.getElementById('tt');const wrap=document.createElement('div');wrap.style.cssText='display:flex;align-items:center';tt.parentNode.insertBefore(wrap,tt);wrap.appendChild(sx);wrap.appendChild(tt);
-function show(s){state=s;sx.textContent={load:'\u2601 Connecting to Google Sheets...',ok:'\u2601 Saved to Google Sheets \u2713',save:'\u2601 Saving to Google Sheets...',off:'\u2601 Offline: saved in this browser'}[s]}
-show('load');
-const rd=(k,d)=>{try{const v=localStorage.getItem(lk(k));return v==null?d:JSON.parse(v)}catch(e){return d}};
-async function api(body){const c=new AbortController(),t=setTimeout(()=>c.abort(),12000);try{const r=await fetch(body?API:API+'?app='+APP,body?{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(body),signal:c.signal}:{signal:c.signal});return await r.json()}finally{clearTimeout(t)}}
-async function flush(){if(busy||!ready)return;busy=true;try{for(const k of Object.keys(dirty)){const v=cache[k];delete dirty[k];if(v==null)continue;const c=canon(v);if(pushed[k]===c)continue;show('save');const r=await api({app:APP,key:k,data:v});if(!r.ok)throw new Error(r.error);pushed[k]=c}show('ok')}catch(e){show('off');console.warn('Sheets sync failed',e)}busy=false;if(Object.keys(dirty).length&&state!='off')timer=setTimeout(flush,700)}
-function q(){clearTimeout(timer);timer=setTimeout(flush,700)}
-(async()=>{try{const r=await api();if(!r.ok)throw new Error(r.error);let adopt=false;for(const k of Object.keys(r.data)){const rv=r.data[k];if(rv==null){if(cache[k]!=null)dirty[k]=1;continue}pushed[k]=canon(rv);if(canon(rv)!==canon(cache[k]??null)){if(!sessionStorage.getItem('swrl_'+APP)){localStorage.setItem(lk(k),JSON.stringify(rv));adopt=true}else{dirty[k]=1}}}
-if(adopt){sessionStorage.setItem('swrl_'+APP,'1');location.reload();return}ready=true;show('ok');if(Object.keys(dirty).length)flush()}catch(e){ready=false;show('off');console.warn('Sheets load failed',e)}})();
-return{get:(k,d)=>{const v=rd(k,d);if(cache[k]===undefined)cache[k]=v;return v},set:(k,v)=>{cache[k]=v;localStorage.setItem(lk(k),JSON.stringify(v));dirty[k]=1;if(ready)q()},retry:()=>{ready=true;flush()}}})();
-const uid=()=>Math.random().toString(36).slice(2,9),money=n=>'$'+Number(n).toLocaleString(undefined,{minimumFractionDigits:2,maximumFractionDigits:2});
-const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-function theme(t){document.documentElement.dataset.theme=t;localStorage.setItem('sw_theme',t)}
-theme(localStorage.getItem('sw_theme')||(matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light'));
-$('#tt').onclick=()=>theme(document.documentElement.dataset.theme=='dark'?'light':'dark');
-function csv(name,rows){const t=rows.map(r=>r.map(c=>'"'+String(c).replace(/"/g,'""')+'"').join(',')).join('\n');const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([t],{type:'text/csv'}));a.download=name;a.click()}
-
-
-let X=store.get('x',[{id:'1',d:'2026-11-01',c:'Salary',n:'Monthly salary',a:3000},{id:'2',d:'2026-11-03',c:'Bills',n:'Internet',a:-40},{id:'3',d:'2026-11-05',c:'Food',n:'Groceries',a:-120}]);
-function draw(){store.set('x',X);const i=X.filter(x=>x.a>0).reduce((s,x)=>s+x.a,0),e=-X.filter(x=>x.a<0).reduce((s,x)=>s+x.a,0);$('#inc').textContent=money(i);$('#exp').textContent=money(e);$('#bal').textContent=money(i-e);
-$('#ls').innerHTML=[...X].reverse().map(x=>`<tr><td>${x.d}</td><td>${x.c}</td><td>${esc(x.n)}</td><td class="${x.a<0?'neg':'ok'}">${money(x.a)}</td><td><button class="sm ghost" data-d=${x.id}>x</button></td></tr>`).join('');$$('[data-d]').forEach(b=>b.onclick=()=>{X=X.filter(x=>x.id!=b.dataset.d);draw()});chart()}
-function chart(){const cv=$('#cv'),g=cv.getContext('2d');g.clearRect(0,0,420,220);const m={};X.filter(x=>x.a<0).forEach(x=>m[x.c]=(m[x.c]||0)-x.a);const k=Object.keys(m),mx=Math.max(1,...Object.values(m));g.font='12px sans-serif';k.forEach((c,i)=>{const w=m[c]/mx*260,y=10+i*34;g.fillStyle='#0ea5e9';g.fillRect(90,y,w,22);g.fillStyle=getComputedStyle(document.body).color;g.fillText(c,5,y+15);g.fillText(money(m[c]),95+w,y+15)})}
-$('#add').onclick=()=>{const a=+$('#am').value;if(!a)return;X.push({id:uid(),d:new Date().toISOString().slice(0,10),c:$('#ct').value,n:$('#nt').value,a:a*$('#ty').value});$('#am').value=$('#nt').value='';draw()};
-$('#ex').onclick=()=>csv('transactions.csv',[['Date','Category','Note','Amount'],...X.map(x=>[x.d,x.c,x.n,x.a])]);$('#tt').addEventListener('click',()=>setTimeout(chart,50));draw();</script></body></html>
+<div class="demobar">نموذج تجريبي بيانات وهمية للعرض فقط، وتُحفظ في متصفحك دون إرسال · <a href="https://sahly-web.github.io/sahlyweb/">سهلي ويب</a></div>
+<header class="top"><div class="wrap topin"><div class="brand">حساباتي <span>سهلي</span></div><button class="btn ghost sm" id="csv">تصدير CSV</button><button class="btn ghost sm" id="rs">إعادة الضبط</button></div></header>
+<div class="wrap"><div class="intro"><div><h1>تابع دخلك ومصروفاتك</h1><p>سجل المعاملات، شوف المصروف حسب التصنيف، وراقب ميزانية الشهر.</p></div><div style="width:200px"><label for="mo" style="margin:0 0 3px">الشهر</label><select id="mo"></select></div></div>
+<div class="kp"><div class="k"><small>الدخل</small><b id="ki">0</b></div><div class="k"><small>المصروفات</small><b id="ke">0</b></div><div class="k dark"><small>الرصيد</small><b id="kb">0</b></div><div class="k"><small>نسبة الادخار</small><b id="ks">0%</b></div></div>
+<div class="layout"><div>
+<form class="card" id="f" novalidate><h2>إضافة معاملة</h2><div class="seg"><label class="on"><input type="radio" name="ty" value="ex" checked>مصروف</label><label><input type="radio" name="ty" value="in">دخل</label></div>
+<label for="am">المبلغ (ج.م)</label><input id="am" type="number" min="0" step="any" inputmode="decimal"><div class="err" data-e="am"></div>
+<label for="ct">التصنيف</label><select id="ct"></select><div class="err" data-e="ct"></div>
+<label for="ds">الوصف</label><input id="ds" maxlength="60"><div class="err" data-e="ds"></div>
+<label for="dt">التاريخ</label><input id="dt" type="date"><div class="err" data-e="dt"></div>
+<button class="btn pri" style="width:100%;margin-top:10px" type="submit">إضافة</button></form>
+<div class="card"><h2>ميزانية الشهر</h2><label for="bgt" style="margin-top:0">الحد الأقصى للمصروفات (ج.م)</label><input id="bgt" type="number" min="0" inputmode="decimal"><div class="err" data-e="bgt"></div><div class="bg" id="bgb"><i style="width:0"></i></div><div id="bgt2" style="font-size:14px;color:var(--mut)"></div></div></div>
+<div><div class="card"><h2>المصروفات حسب التصنيف</h2><div class="chart" id="ch"></div></div>
+<div class="card"><h2>المعاملات</h2><div id="ls"></div></div></div></div></div>
+<footer class="pg">نموذج تجريبي من <a href="https://sahly-web.github.io/sahlyweb/">سهلي ويب</a> · البيانات في متصفحك فقط</footer>
+<script>
+const $=s=>document.querySelector(s),esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const EX=['سكن','طعام','مواصلات','فواتير','ترفيه','صحة','أخرى'],IN=['راتب','عمل حر','هدايا','أخرى'];
+const AM=['يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر'];
+const fm=n=>Math.round(n).toLocaleString('en-US')+' ج.م';
+const nowM=new Date().toISOString().slice(0,7);
+function seed(){const m=nowM,d=n=>m+'-'+String(n).padStart(2,'0');return[{id:1,t:'in',a:18000,c:'راتب',s:'راتب الشهر',d:d(1)},{id:2,t:'in',a:3500,c:'عمل حر',s:'مشروع تصميم',d:d(9)},{id:3,t:'ex',a:6000,c:'سكن',s:'إيجار الشقة',d:d(2)},{id:4,t:'ex',a:2400,c:'طعام',s:'بقالة ومطاعم',d:d(5)},{id:5,t:'ex',a:900,c:'مواصلات',s:'بنزين ومترو',d:d(6)},{id:6,t:'ex',a:1100,c:'فواتير',s:'كهرباء وإنترنت',d:d(8)},{id:7,t:'ex',a:700,c:'ترفيه',s:'سينما وخروجات',d:d(10)},{id:8,t:'ex',a:450,c:'صحة',s:'صيدلية',d:d(11)}]}
+let data=JSON.parse(localStorage.getItem('sw_fin')||'null')||seed(),budget=+localStorage.getItem('sw_fin_b')||12000,month=nowM;
+const save=()=>{localStorage.setItem('sw_fin',JSON.stringify(data));localStorage.setItem('sw_fin_b',budget)};
+function months(){const s=new Set([nowM,...data.map(x=>x.d.slice(0,7))]);return[...s].sort().reverse()}
+function opts(){$('#mo').innerHTML=months().map(m=>`<option value="${m}" ${m==month?'selected':''}>${AM[+m.slice(5)-1]} ${m.slice(0,4)}</option>`).join('')}
+function cats(){const t=document.querySelector('[name=ty]:checked').value;$('#ct').innerHTML='<option value="">اختار التصنيف</option>'+(t=='ex'?EX:IN).map(c=>`<option>${c}</option>`).join('')}
+function draw(){const L=data.filter(x=>x.d.slice(0,7)==month).sort((a,b)=>b.d.localeCompare(a.d)||b.id-a.id);
+const i=L.filter(x=>x.t=='in').reduce((a,x)=>a+x.a,0),e=L.filter(x=>x.t=='ex').reduce((a,x)=>a+x.a,0);
+$('#ki').textContent=fm(i);$('#ke').textContent=fm(e);$('#kb').textContent=fm(i-e);$('#ks').textContent=(i>0?Math.max(0,Math.round((i-e)/i*100)):0)+'%';
+const by={};L.filter(x=>x.t=='ex').forEach(x=>by[x.c]=(by[x.c]||0)+x.a);const mx=Math.max(1,...Object.values(by));
+$('#ch').innerHTML=Object.keys(by).length?Object.entries(by).sort((a,b)=>b[1]-a[1]).map(([c,v])=>`<div class="col"><em><bdi>${Math.round(v).toLocaleString('en-US')}</bdi></em><i style="height:${Math.max(3,v/mx*125)}px"></i><span>${c}</span></div>`).join(''):'<div class="empty" style="width:100%">لا توجد مصروفات في هذا الشهر.</div>';
+const p=budget?e/budget*100:0;$('#bgt').value=budget;$('#bgb').className='bg'+(p>100?' over':'');$('#bgb').firstChild.style.width=Math.min(100,p)+'%';
+$('#bgt2').innerHTML=budget?(p>100?`تجاوزت الميزانية بمقدار <bdi>${fm(e-budget)}</bdi>`:`صرفت <bdi>${Math.round(p)}%</bdi> من الميزانية، المتبقي <bdi>${fm(budget-e)}</bdi>`):'حدد ميزانية لتظهر النسبة.';
+$('#ls').innerHTML=L.length?L.map(x=>`<div class="tx ${x.t}"><div class="ic">${x.t=='in'?'+':'−'}</div><div class="m"><b>${esc(x.s)}</b><small>${x.c} · <bdi>${x.d}</bdi></small></div><div class="a"><bdi>${x.t=='in'?'+':'−'}${fm(x.a)}</bdi></div><button data-x="${x.id}" aria-label="حذف">✕</button></div>`).join(''):'<div class="empty">لا توجد معاملات. أضف أول معاملة.</div>'}
+document.addEventListener('change',e=>{if(e.target.name=='ty'){document.querySelectorAll('.seg label').forEach(l=>l.classList.toggle('on',l.querySelector('input').checked));cats()}if(e.target.id=='mo'){month=e.target.value;draw()}});
+document.addEventListener('submit',e=>{if(e.target.id!='f')return;e.preventDefault();const v=id=>$('#'+id).value.trim(),E={},a=parseFloat(v('am'));
+if(!(a>0))E.am='اكتب مبلغا أكبر من صفر';else if(a>10000000)E.am='المبلغ كبير جدا';
+if(!v('ct'))E.ct='اختار التصنيف';if(v('ds').length<2)E.ds='اكتب وصفا (حرفين على الأقل)';if(!v('dt'))E.dt='اختار التاريخ';
+document.querySelectorAll('#f [data-e]').forEach(x=>{x.textContent=E[x.dataset.e]||'';$('#'+x.dataset.e).classList.toggle('bad',!!E[x.dataset.e])});
+if(Object.keys(E).length)return;data.push({id:Date.now(),t:document.querySelector('[name=ty]:checked').value,a,c:v('ct'),s:v('ds'),d:v('dt')});save();month=v('dt').slice(0,7);$('#am').value='';$('#ds').value='';opts();draw()});
+document.addEventListener('input',e=>{if(e.target.id=='bgt'){const b=parseFloat(e.target.value);const er=document.querySelector('[data-e=bgt]');if(e.target.value!==''&&!(b>=0)){er.textContent='اكتب رقما صحيحا';return}er.textContent='';budget=b||0;save();draw()}});
+document.addEventListener('click',e=>{const t=e.target.closest('button');if(!t)return;
+if(t.dataset.x){data=data.filter(x=>x.id!=t.dataset.x);save();opts();draw()}
+if(t.id=='rs'){data=seed();budget=12000;month=nowM;save();opts();draw()}
+if(t.id=='csv'){const r=data.filter(x=>x.d.slice(0,7)==month);const q=s=>'"'+String(s).replace(/"/g,'""')+'"';const csv='\ufeff'+['التاريخ,النوع,التصنيف,الوصف,المبلغ',...r.map(x=>[x.d,x.t=='in'?'دخل':'مصروف',q(x.c),q(x.s),x.a].join(','))].join('\n');const u=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8'}));const a=document.createElement('a');a.href=u;a.download='transactions-'+month+'.csv';a.click();URL.revokeObjectURL(u)}});
+$('#dt').value=new Date().toISOString().slice(0,10);opts();cats();draw();
+</script></body></html>
